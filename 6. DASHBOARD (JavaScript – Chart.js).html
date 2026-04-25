@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<canvas id="chart"></canvas>
+
+<script>
+fetch("http://localhost:5000/alerts")
+.then(res => res.json())
+.then(data => {
+
+    const risk = data.map(d => d.risk_score);
+
+    new Chart(document.getElementById("chart"), {
+        type: "bar",
+        data: {
+            labels: risk.map((_,i)=>"User "+i),
+            datasets: [{
+                label: "Risk Score",
+                data: risk
+            }]
+        }
+    });
+});
+</script>
+
+</body>
+</html>
